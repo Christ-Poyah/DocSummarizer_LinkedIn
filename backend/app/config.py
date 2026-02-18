@@ -11,7 +11,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyAdeTbttcIvkcmRXCptmqY-xhc9Ep
 
 # File upload settings
 MAX_FILE_SIZE_MB = 10
-ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
+ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png", "docx"}
 
 # OCR settings
 TESSERACT_CMD = os.getenv("TESSERACT_CMD", None)  # Set if not in PATH

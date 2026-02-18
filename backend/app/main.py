@@ -16,6 +16,7 @@ from app.config import (
 from app.models.schemas import AnalysisResponse, ErrorResponse
 from app.services.pdf_service import extract_text_from_pdf, is_pdf_file
 from app.services.ocr_service import extract_text_from_image, extract_text_from_pdf_images, is_image_file
+from app.services.word_service import extract_text_from_docx, is_docx_file
 from app.services.ai_service import analyze_document
 
 # Initialize FastAPI app
@@ -86,7 +87,7 @@ async def analyze_file(file: UploadFile = File(...)):
     if extension not in ALLOWED_EXTENSIONS:
         raise HTTPException(
             status_code=400,
-            detail=f"Format de fichier non supporté: .{extension}. Formats acceptés: PDF, JPG, PNG"
+            detail=f"Format de fichier non supporté: .{extension}. Formats acceptés: PDF, JPG, PNG, DOCX"
         )
     
     # Read file content
@@ -130,6 +131,9 @@ async def analyze_file(file: UploadFile = File(...)):
         elif is_image_file(file.filename or ""):
             # Use OCR for images
             extracted_text = extract_text_from_image(content)
+        elif is_docx_file(file.filename or ""):
+            # Extract text from Word
+            extracted_text = extract_text_from_docx(content)
         else:
             raise HTTPException(
                 status_code=400,
